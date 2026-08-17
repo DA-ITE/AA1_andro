@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Módulo 1 | Avance 1 del Proyecto Integrador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --red:#FF0E49;
+      --red-dark:#D9003E;
+      --dark:#241F21;
+      --dark-2:#2D2426;
+      --soft:#FFF1F5;
+      --paper:#F7F4F4;
+      --white:#FFFFFF;
+      --text:#171416;
+      --muted:#6E6669;
+      --border:#E6DEE1;
+      --green:#009860;
+      --radius-lg:18px;
+      --radius-md:12px;
+      --shadow:0 14px 34px rgba(36,31,33,.10);
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      padding:24px;
+      background:var(--paper);
+      color:var(--text);
+      font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+      font-size:18px;
+    }
+    button,input,textarea,select{font-family:inherit;}
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+      outline:3px solid rgba(255,14,73,.24);
+      outline-offset:2px;
+    }
+    .app{width:100%;max-width:1120px;margin:0 auto;}
+    .screen{display:none;}
+    .screen.active{display:block;animation:fadeIn .22s ease;}
+    @keyframes fadeIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      min-height:285px;
+      padding:38px 34px;
+      border-radius:var(--radius-lg);
+      background:linear-gradient(112deg,var(--dark) 0%,#3A2028 58%,#711B38 130%);
+      color:white;
+      box-shadow:var(--shadow);
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:270px;height:270px;
+      right:-70px;top:-105px;
+      border:2px solid rgba(255,255,255,.16);
+      border-radius:50%;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      width:140px;height:14px;
+      right:34px;bottom:32px;
+      background:var(--red);
+      transform:skewX(-28deg);
+      opacity:.95;
+    }
+    .hero-content{position:relative;z-index:2;max-width:900px;}
+    .eyebrow{
+      margin:0 0 8px;
+      color:#FFB8CB;
+      font-size:16px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    h1,h2,h3,p{margin-top:0;}
+    h1{
+      margin:0 0 14px;
+      font-size:clamp(46px,7vw,70px);
+      line-height:.92;
+      font-weight:900;
+      text-transform:uppercase;
+      max-width:900px;
+    }
+    h1 span{color:var(--red);}
+    .hero p{max-width:820px;font-size:20px;line-height:1.45;color:#F7EBEF;margin-bottom:0;}
+
+    .info-card{
+      margin-top:20px;
+      background:white;
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg);
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .info-card h2{font-size:31px;font-weight:900;margin-bottom:9px;color:var(--dark);}
+    .info-card p{font-size:18px;line-height:1.55;color:#4D4648;margin-bottom:0;}
+    .info-card strong{color:var(--dark);}
+
+    .what-card{margin-top:18px;background:var(--dark);color:white;border-radius:var(--radius-lg);padding:24px;}
+    .what-card h2{font-size:33px;margin:0 0 15px;font-weight:900;text-transform:uppercase;}
+    .what-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+    .what-item{background:white;color:var(--text);border-radius:10px;padding:16px;min-height:145px;border-left:6px solid var(--red);}
+    .what-item small{display:block;color:var(--red);font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+    .what-item h3{font-size:22px;line-height:1.05;margin:0 0 7px;font-weight:900;}
+    .what-item p{font-size:15.5px;line-height:1.4;color:#5C5457;margin:0;}
+
+    .actions,.footer-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+    .btn{
+      border:none;border-radius:8px;padding:13px 19px;
+      font-size:17px;font-weight:900;cursor:pointer;text-decoration:none;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      transition:.18s ease;
+    }
+    .btn:hover{transform:translateY(-1px);}
+    .btn-primary{background:var(--red);color:white;}
+    .btn-primary:hover{background:var(--red-dark);}
+    .btn-secondary{background:white;color:var(--dark);border:1px solid var(--dark);}
+    .btn-secondary:hover{background:var(--dark);color:white;}
+    .btn-dark{background:var(--dark);color:white;}
+    .btn-dark:hover{background:#3A3335;}
+
+    .case-shell,.work-shell{
+      background:white;
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .section-header{
+      background:var(--dark);
+      color:white;
+      padding:26px 28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .section-header::after{
+      content:"»";
+      position:absolute;
+      right:24px;top:0;
+      font-size:100px;
+      font-weight:900;
+      color:var(--red);
+      opacity:.30;
+      line-height:1;
+    }
+    .section-header small{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#FFD4E0;}
+    .section-header h2{font-size:42px;text-transform:uppercase;font-weight:900;margin:5px 0 7px;line-height:.95;max-width:850px;}
+    .section-header p{font-size:17px;color:#E6DDE0;margin:0;line-height:1.4;max-width:820px;}
+    .section-body{padding:26px;}
+
+    .case-story{font-size:18px;line-height:1.58;color:#413B3D;}
+    .case-story p{margin-bottom:14px;}
+    .case-story strong{color:var(--dark);}
+    .case-quote{
+      margin:18px 0;
+      background:var(--soft);
+      border-left:6px solid var(--red);
+      border-radius:8px;
+      padding:17px 19px;
+      color:var(--dark);
+      font-size:22px;
+      font-weight:800;
+      line-height:1.35;
+    }
+    .case-list{margin:9px 0 18px;padding-left:22px;}
+    .case-list li{margin:7px 0;line-height:1.45;}
+    .challenge-box{
+      background:var(--dark);
+      color:white;
+      border-radius:10px;
+      padding:18px 20px;
+      margin-top:18px;
+    }
+    .challenge-box h3{font-size:25px;margin:0 0 6px;font-weight:900;text-transform:uppercase;}
+    .challenge-box p{font-size:17px;line-height:1.45;color:#ECE4E7;margin:0;}
+
+    .helper-callout{
+      margin:0 0 20px;
+      background:#111;
+      color:white;
+      border-left:6px solid var(--red);
+      border-radius:6px;
+      padding:14px 16px;
+      font-size:16px;
+      line-height:1.42;
+    }
+    .work-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+    .field{margin-bottom:16px;}
+    .field label{display:block;font-size:18px;font-weight:900;color:var(--dark);margin-bottom:6px;}
+    .field small{display:block;color:#71686B;font-size:14px;line-height:1.4;margin-bottom:8px;}
+    input,textarea,select{
+      width:100%;border:1px solid #D8D0D3;border-radius:9px;padding:12px 13px;
+      font-size:17px;color:var(--text);background:white;
+    }
+    textarea{min-height:115px;resize:vertical;line-height:1.45;}
+    textarea.tall{min-height:160px;}
+    input:focus,textarea:focus,select:focus{border-color:var(--red);}
+
+    .task-block{border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px;background:#fff;}
+    .task-top{display:flex;align-items:flex-start;gap:11px;margin-bottom:11px;}
+    .task-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;}
+    .task-top h3{font-size:25px;margin:0 0 2px;font-weight:900;}
+    .task-top p{font-size:15px;color:#6D6467;line-height:1.35;margin:0;}
+    .barrier-grid,.strategy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .strategy-grid{grid-template-columns:repeat(2,1fr);}
+    .mini-card{background:var(--soft);border-radius:10px;padding:14px;}
+    .mini-card h4{margin:0 0 10px;font-size:19px;color:var(--dark);font-weight:900;}
+    .mini-card textarea{background:white;min-height:95px;}
+    .question-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .question-card{background:var(--soft);border-radius:10px;padding:14px;}
+    .question-card strong{display:block;color:var(--red);font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+
+    .criteria-box{margin:18px 0;background:var(--soft);border-left:6px solid var(--red);border-radius:8px;padding:16px 18px;}
+    .criteria-box h3{font-size:22px;margin:0 0 7px;}
+    .criteria-box p{font-size:16px;line-height:1.45;color:#51484B;margin:0;}
+
+    .progress-card{margin-top:18px;background:var(--soft);border-radius:10px;padding:14px 16px;}
+    .progress-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;}
+    .progress{height:8px;border-radius:999px;background:#E6D6DB;overflow:hidden;margin-top:8px;}
+    .progress span{display:block;height:100%;width:0;background:var(--red);transition:width .2s ease;}
+    .autosave{display:flex;align-items:center;gap:8px;color:#5D5558;font-size:14px;margin-top:7px;}
+    .dot{width:9px;height:9px;background:var(--green);border-radius:50%;}
+    .status{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--soft);border-left:5px solid var(--red);font-size:16px;color:#56313D;}
+    .status.show{display:block;}
+
+    .delivery-note{margin-top:18px;border:1px solid var(--border);border-radius:10px;padding:16px;background:white;}
+    .delivery-note h3{font-size:22px;margin:0 0 7px;}
+    .delivery-note ul{margin:0;padding-left:20px;}
+    .delivery-note li{font-size:16px;line-height:1.45;margin:5px 0;color:#51494B;}
+
+    @media(max-width:900px){
+      .what-grid{grid-template-columns:1fr 1fr;}
+      .barrier-grid,.question-grid{grid-template-columns:1fr;}
+      .strategy-grid{grid-template-columns:1fr;}
+    }
+    @media(max-width:680px){
+      body{padding:12px;font-size:17px;}
+      .hero{padding:26px 21px;}
+      .what-grid,.work-meta{grid-template-columns:1fr;}
+      .section-body{padding:20px;}
+      .footer-actions .btn{width:100%;}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 1. INICIO -->
+  <section id="introScreen" class="screen active" aria-labelledby="mainTitle">
+    <div class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Avance 1 del Proyecto Integrador</p>
+        <h1 id="mainTitle">Evaluación <span>Módulo 1</span></h1>
+        <p>Diagnostica y rediseña una sesión virtual a partir de un caso realista, aplicando principios andragógicos, activación cognitiva, conflicto cognitivo y engagement.</p>
+      </div>
+    </div>
+
+    <section class="info-card" aria-labelledby="consignaTitle">
+      <h2 id="consignaTitle">Consigna</h2>
+      <p>Analiza el caso <strong>“¿Están conectados o realmente están participando?”</strong> como si ocurriera en tu propia aula virtual. Identifica las barreras que limitan la participación del estudiante adulto, analiza el nivel de activación cognitiva de la sesión y plantea mejoras concretas que promuevan participación, pensamiento crítico y aplicación del aprendizaje. Tu propósito es demostrar que puedes <strong>diagnosticar una experiencia de aprendizaje y rediseñarla con decisiones pedagógicas pertinentes</strong>.</p>
+    </section>
+
+    <section class="what-card" aria-labelledby="whatTitle">
+      <h2 id="whatTitle">¿Qué harás?</h2>
+      <div class="what-grid">
+        <article class="what-item">
+          <small>Actividad</small>
+          <h3>Evaluación aplicativa individual</h3>
+          <p>Desarrollarás tu propio diagnóstico y propuesta de rediseño de la sesión virtual.</p>
+        </article>
+        <article class="what-item">
+          <small>Producto</small>
+          <h3>Diagnóstico y rediseño</h3>
+          <p>Construirás una propuesta de mejora para una sesión virtual basada en el caso.</p>
+        </article>
+        <article class="what-item">
+          <small>Formato</small>
+          <h3>PDF · 3 a 4 páginas</h3>
+          <p>Podrás desarrollar la evaluación aquí y descargar tu trabajo en PDF.</p>
+        </article>
+        <article class="what-item">
+          <small>Puntaje</small>
+          <h3>20 puntos</h3>
+          <p>Se evaluará la aplicación de principios andragógicos, engagement y activación cognitiva.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="showScreen('caseScreen')">Ver el caso →</button>
+    </div>
+  </section>
+
+  <!-- 2. CASO -->
+  <section id="caseScreen" class="screen" aria-labelledby="caseTitle">
+    <article class="case-shell">
+      <header class="section-header">
+        <small>Caso de análisis</small>
+        <h2 id="caseTitle">¿Están conectados o realmente están participando?</h2>
+        <p>Lee la situación completa antes de iniciar tu diagnóstico.</p>
+      </header>
+      <div class="section-body">
+        <div class="case-story">
+          <p>Eres docente de un curso virtual con <strong>25 estudiantes adultos</strong>, quienes combinan sus estudios con responsabilidades laborales y familiares.</p>
+          <p>Durante una sesión de 90 minutos explicaste los contenidos principales mediante diapositivas. A lo largo de la exposición preguntaste <strong>“¿Está claro?”</strong>, <strong>“¿Alguna duda?”</strong> y <strong>“¿Me están siguiendo?”</strong>. La mayoría respondió con un “sí” o una reacción, por lo que continuaste con la explicación.</p>
+          <p>Posteriormente preguntaste <strong>“¿Qué opinan de este caso?”</strong>. Solo participaron dos estudiantes, quienes suelen intervenir con frecuencia.</p>
+          <p>Para promover mayor participación organizaste grupos pequeños durante 15 minutos con la indicación: <strong>“Conversen sobre el tema y luego compartimos sus conclusiones.”</strong></p>
+          <p>Al visitar las salas observaste que:</p>
+          <ul class="case-list">
+            <li>en algunos grupos una sola persona lideraba la conversación;</li>
+            <li>algunos estudiantes permanecían en silencio;</li>
+            <li>otros no tenían claridad sobre el producto esperado;</li>
+            <li>un estudiante comentó que no encontraba relación entre el contenido y su realidad profesional.</li>
+          </ul>
+          <p>Al regresar a la sala principal, nuevamente participaron principalmente los mismos estudiantes.</p>
+          <div class="case-quote">“Entiendo la teoría, pero en mi trabajo ocurre exactamente lo contrario y, aun así, obtenemos buenos resultados. ¿La teoría realmente funciona en todas las situaciones?”</div>
+          <p>Otros estudiantes expresaron experiencias diferentes. Sin embargo, debido al tiempo, explicaste nuevamente el concepto y continuaste con la sesión.</p>
+          <p>Al finalizar aplicaste un cuestionario centrado principalmente en definiciones y conceptos. La mayoría obtuvo buenos resultados.</p>
+          <p>Días después, en una actividad práctica, observaste que varios estudiantes tenían dificultades para <strong>aplicar el contenido, justificar decisiones, contrastar alternativas y relacionar lo aprendido con situaciones reales</strong>.</p>
+        </div>
+
+        <div class="challenge-box">
+          <h3>Tu desafío</h3>
+          <p>Asume que esta situación ocurre en tu propia aula virtual. Analiza qué está limitando la participación y el pensamiento del estudiante adulto y plantea cómo mejorarías la experiencia de aprendizaje.</p>
+        </div>
+
+        <div class="criteria-box">
+          <h3>Criterio de evaluación</h3>
+          <p>Aplicación de principios andragógicos, engagement y activación cognitiva. Se observará si identificas barreras de participación, analizas el nivel de activación cognitiva y propones preguntas y estrategias pertinentes para promover participación y pensamiento crítico.</p>
+        </div>
+
+        <div class="footer-actions">
+          <button class="btn btn-secondary" onclick="showScreen('introScreen')">← Volver</button>
+          <button class="btn btn-primary" onclick="showScreen('workScreen')">Desarrollar mi Avance 1 →</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. DESARROLLO -->
+  <section id="workScreen" class="screen" aria-labelledby="workTitle">
+    <div class="work-shell">
+      <header class="section-header">
+        <small>Evaluación aplicativa</small>
+        <h2 id="workTitle">Mi diagnóstico y rediseño</h2>
+        <p>Completa cada apartado con evidencia del caso y decisiones pedagógicas concretas. Tu borrador se guarda automáticamente en este navegador.</p>
+      </header>
+
+      <div class="section-body">
+        <div class="helper-callout"><strong>Importante:</strong> sustenta tus respuestas a partir del caso y, cuando sea posible, relaciónalas con tu propia experiencia docente.</div>
+
+        <div class="work-meta">
+          <div class="field">
+            <label for="participant">Nombre del docente</label>
+            <input id="participant" data-save type="text" placeholder="Escribe tu nombre completo">
+          </div>
+          <div class="field">
+            <label for="course">Curso / área que enseñas</label>
+            <input id="course" data-save type="text" placeholder="Ej.: Gestión Empresarial">
+          </div>
+        </div>
+
+        <section class="task-block">
+          <div class="task-top"><div class="task-num">01</div><div><h3>Diagnóstico</h3><p>Identifica tres barreras de participación presentes en el caso.</p></div></div>
+          <div class="barrier-grid">
+            <article class="mini-card">
+              <h4>Barrera 1</h4>
+              <div class="field"><small>¿Qué evidencia del caso permite identificarla?</small><textarea id="barrier1evidence" data-save placeholder="Describe la evidencia concreta del caso."></textarea></div>
+              <div class="field"><small>¿Cómo afecta al estudiante adulto?</small><textarea id="barrier1impact" data-save placeholder="Explica el efecto en participación o aprendizaje."></textarea></div>
+              <div class="field"><small>¿Qué harías como docente para disminuirla?</small><textarea id="barrier1action" data-save placeholder="Propón una acción concreta."></textarea></div>
+            </article>
+            <article class="mini-card">
+              <h4>Barrera 2</h4>
+              <div class="field"><small>¿Qué evidencia del caso permite identificarla?</small><textarea id="barrier2evidence" data-save placeholder="Describe la evidencia concreta del caso."></textarea></div>
+              <div class="field"><small>¿Cómo afecta al estudiante adulto?</small><textarea id="barrier2impact" data-save placeholder="Explica el efecto en participación o aprendizaje."></textarea></div>
+              <div class="field"><small>¿Qué harías como docente para disminuirla?</small><textarea id="barrier2action" data-save placeholder="Propón una acción concreta."></textarea></div>
+            </article>
+            <article class="mini-card">
+              <h4>Barrera 3</h4>
+              <div class="field"><small>¿Qué evidencia del caso permite identificarla?</small><textarea id="barrier3evidence" data-save placeholder="Describe la evidencia concreta del caso."></textarea></div>
+              <div class="field"><small>¿Cómo afecta al estudiante adulto?</small><textarea id="barrier3impact" data-save placeholder="Explica el efecto en participación o aprendizaje."></textarea></div>
+              <div class="field"><small>¿Qué harías como docente para disminuirla?</small><textarea id="barrier3action" data-save placeholder="Propón una acción concreta."></textarea></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="task-block">
+          <div class="task-top"><div class="task-num">02</div><div><h3>Activación cognitiva</h3><p>Analiza qué tipo de pensamiento predominó en la sesión.</p></div></div>
+          <div class="field">
+            <label for="thinkingLevel">¿Qué tipo de pensamiento predominó?</label>
+            <select id="thinkingLevel" data-save>
+              <option value="">Selecciona una opción</option>
+              <option>Recordar</option>
+              <option>Comprender</option>
+              <option>Aplicar</option>
+              <option>Analizar</option>
+              <option>Evaluar</option>
+            </select>
+          </div>
+          <div class="field"><small>¿Qué evidencia del caso sustenta tu respuesta?</small><textarea id="thinkingEvidence" data-save placeholder="Explica qué ocurrió en la sesión y por qué corresponde a ese nivel."></textarea></div>
+          <div class="field"><small>¿Qué oportunidad de promover pensamiento crítico se desaprovechó?</small><textarea id="criticalOpportunity" data-save placeholder="Identifica el momento y explica cómo pudo aprovecharse."></textarea></div>
+        </section>
+
+        <section class="task-block">
+          <div class="task-top"><div class="task-num">03</div><div><h3>Conflicto cognitivo</h3><p>Convierte la afirmación del estudiante en una oportunidad para pensar y argumentar.</p></div></div>
+          <div class="case-quote" style="font-size:19px;">“En mi trabajo ocurre exactamente lo contrario y, aun así, obtenemos buenos resultados.”</div>
+          <div class="field"><small>¿Cómo convertirías esta situación en un conflicto cognitivo que permita contrastar teoría y experiencia, analizar perspectivas, tomar una posición y justificarla?</small><textarea class="tall" id="cognitiveConflict" data-save placeholder="Describe la secuencia de preguntas, contraste o actividad que realizarías."></textarea></div>
+        </section>
+
+        <section class="task-block">
+          <div class="task-top"><div class="task-num">04</div><div><h3>Preguntas poderosas</h3><p>Formula tres preguntas abiertas que promuevan reflexión.</p></div></div>
+          <div class="question-grid">
+            <article class="question-card">
+              <strong>Experiencia previa</strong>
+              <textarea id="question1" data-save placeholder="Formula una pregunta que recupere experiencias del estudiante."></textarea>
+            </article>
+            <article class="question-card">
+              <strong>Contraste</strong>
+              <textarea id="question2" data-save placeholder="Formula una pregunta que cuestione o contraste una idea."></textarea>
+            </article>
+            <article class="question-card">
+              <strong>Posición y justificación</strong>
+              <textarea id="question3" data-save placeholder="Formula una pregunta que invite a tomar posición y justificarla."></textarea>
+            </article>
+          </div>
+        </section>
+
+        <section class="task-block">
+          <div class="task-top"><div class="task-num">05</div><div><h3>Engagement</h3><p>Propón dos estrategias concretas para mejorar la participación en tu aula virtual.</p></div></div>
+          <div class="strategy-grid">
+            <article class="mini-card">
+              <h4>Estrategia 1</h4>
+              <div class="field"><small>¿Qué harán los estudiantes?</small><textarea id="strategy1students" data-save placeholder="Describe la acción del estudiante."></textarea></div>
+              <div class="field"><small>¿Qué hará el docente?</small><textarea id="strategy1teacher" data-save placeholder="Describe la intervención docente."></textarea></div>
+              <div class="field"><small>¿Qué evidencia permitirá observar la participación?</small><textarea id="strategy1evidence" data-save placeholder="Indica qué producto, respuesta o comportamiento observarás."></textarea></div>
+            </article>
+            <article class="mini-card">
+              <h4>Estrategia 2</h4>
+              <div class="field"><small>¿Qué harán los estudiantes?</small><textarea id="strategy2students" data-save placeholder="Describe la acción del estudiante."></textarea></div>
+              <div class="field"><small>¿Qué hará el docente?</small><textarea id="strategy2teacher" data-save placeholder="Describe la intervención docente."></textarea></div>
+              <div class="field"><small>¿Qué evidencia permitirá observar la participación?</small><textarea id="strategy2evidence" data-save placeholder="Indica qué producto, respuesta o comportamiento observarás."></textarea></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="task-block">
+          <div class="task-top"><div class="task-num">06</div><div><h3>Reflexión final</h3><p>Conecta el análisis con tu propia práctica docente.</p></div></div>
+          <div class="field"><small>¿Qué cambiarías en tus propias sesiones virtuales a partir del análisis de este caso?</small><textarea class="tall" id="finalReflection" data-save placeholder="Explica qué cambiarías y por qué."></textarea></div>
+        </section>
+
+        <div class="progress-card">
+          <div class="progress-meta"><span>Avance de tu evaluación</span><strong id="progressText">0%</strong></div>
+          <div class="progress"><span id="progressBar"></span></div>
+        </div>
+        <div class="autosave"><span class="dot"></span><span id="saveStatus">Borrador listo para guardarse automáticamente.</span></div>
+        <div id="statusMessage" class="status" role="status" aria-live="polite"></div>
+
+        <div class="delivery-note">
+          <h3>Antes de descargar</h3>
+          <ul>
+            <li>Revisa que tus respuestas se sustenten en evidencias del caso.</li>
+            <li>Relaciona tus propuestas con la experiencia del estudiante adulto.</li>
+            <li>La extensión sugerida del producto final es de 3 a 4 páginas.</li>
+            <li>Nombre sugerido del archivo: <strong>Apellido_Nombre_Avance1.pdf</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="footer-actions">
+          <button class="btn btn-secondary" onclick="showScreen('caseScreen')">← Volver al caso</button>
+          <button class="btn btn-primary" onclick="downloadMainPDF()">Descargar mi Avance 1 en PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PLANTILLA PDF PRINCIPAL -->
+<div id="mainReport" style="display:none;">
+  <div style="font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;color:#241F21;background:#FFFFFF;width:794px;padding:0;">
+    <div style="background:#241F21;color:white;padding:34px 40px;">
+      <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#FFD6E1;margin-bottom:8px;">Evaluación Módulo 1 · Avance 1 del Proyecto Integrador</div>
+      <div style="font-size:36px;font-weight:900;line-height:1;text-transform:uppercase;max-width:650px;">Diagnóstico y rediseño de una sesión virtual</div>
+      <div style="width:86px;height:7px;background:#FF0E49;margin-top:17px;border-radius:6px;"></div>
+    </div>
+    <div style="padding:25px 40px 34px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+        <div style="background:#FFF1F5;border-left:6px solid #FF0E49;border-radius:8px;padding:12px 14px;">
+          <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#FF0E49;">Docente</div>
+          <div id="reportName" style="font-size:16px;font-weight:800;margin-top:3px;">—</div>
+        </div>
+        <div style="background:#F7F4F4;border-radius:8px;padding:12px 14px;">
+          <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#6A6064;">Curso / área</div>
+          <div id="reportCourse" style="font-size:16px;font-weight:800;margin-top:3px;">—</div>
+        </div>
+      </div>
+      <div id="mainReportSections"></div>
+      <div style="margin-top:22px;padding-top:12px;border-top:1px solid #E5DEE1;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:11px;color:#756C6F;">Avance 1 del Proyecto Integrador</div>
+        <div id="reportDate" style="font-size:11px;font-weight:800;color:#FF0E49;">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  const STORAGE_KEY = "evaluacion_modulo1_avance1_v1";
+
+  const requiredIds = [
+    "participant","course",
+    "barrier1evidence","barrier1impact","barrier1action",
+    "barrier2evidence","barrier2impact","barrier2action",
+    "barrier3evidence","barrier3impact","barrier3action",
+    "thinkingLevel","thinkingEvidence","criticalOpportunity",
+    "cognitiveConflict","question1","question2","question3",
+    "strategy1students","strategy1teacher","strategy1evidence",
+    "strategy2students","strategy2teacher","strategy2evidence",
+    "finalReflection"
+  ];
+
+  function showScreen(screenId){
+    document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+    document.getElementById(screenId).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function collect(selector){
+    const data = {};
+    document.querySelectorAll(selector).forEach(el => data[el.id] = el.value);
+    return data;
+  }
+
+  function saveMain(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collect("[data-save]")));
+      const now = new Date().toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"});
+      document.getElementById("saveStatus").textContent = "Borrador guardado automáticamente · " + now;
+    }catch(e){
+      document.getElementById("saveStatus").textContent = "El navegador no permitió guardar el borrador localmente.";
+    }
+    updateProgress();
+  }
+
+  function restore(selector,key){
+    try{
+      const saved = JSON.parse(localStorage.getItem(key) || "{}");
+      Object.entries(saved).forEach(([id,value]) => {
+        const el = document.getElementById(id);
+        if(el) el.value = value;
+      });
+    }catch(e){}
+  }
+
+  function updateProgress(){
+    const complete = requiredIds.filter(id => (document.getElementById(id)?.value || "").trim().length > 0).length;
+    const pct = Math.round((complete / requiredIds.length) * 100);
+    document.getElementById("progressText").textContent = pct + "%";
+    document.getElementById("progressBar").style.width = pct + "%";
+  }
+
+  document.querySelectorAll("[data-save]").forEach(el => el.addEventListener("input", saveMain));
+
+  restore("[data-save]", STORAGE_KEY);
+  updateProgress();
+
+  function escapeHTML(text){
+    return String(text)
+      .replace(/&/g,"&amp;")
+      .replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;")
+      .replace(/\"/g,"&quot;")
+      .replace(/'/g,"&#039;");
+  }
+
+  function sectionHTML(number,title,value){
+    return `
+      <div style="margin-bottom:14px;page-break-inside:avoid;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <div style="width:29px;height:29px;border-radius:50%;background:#FF0E49;color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;">${number}</div>
+          <div style="font-size:18px;font-weight:900;color:#241F21;">${title}</div>
+        </div>
+        <div style="border:1px solid #E7E0E3;border-left:5px solid #241F21;border-radius:7px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#4D4648;white-space:pre-wrap;">${escapeHTML(value || "Sin respuesta registrada.")}</div>
+      </div>`;
+  }
+
+  async function renderPDF(reportEl,fileName,statusEl){
+    if(!window.html2canvas || !window.jspdf) throw new Error("No se cargaron las librerías de exportación PDF.");
+    reportEl.style.display = "block";
+    const canvas = await html2canvas(reportEl.firstElementChild,{scale:2,useCORS:true,backgroundColor:"#FFFFFF",windowWidth:794});
+    reportEl.style.display = "none";
+    const {jsPDF} = window.jspdf;
+    const pdf = new jsPDF("p","mm","a4");
+    const pageWidth = 210, pageHeight = 297, margin = 8;
+    const usableWidth = pageWidth - margin * 2;
+    const imgHeight = (canvas.height * usableWidth) / canvas.width;
+    const printableHeight = pageHeight - margin * 2;
+    const imgData = canvas.toDataURL("image/png");
+    let heightLeft = imgHeight;
+    let position = margin;
+    pdf.addImage(imgData,"PNG",margin,position,usableWidth,imgHeight);
+    heightLeft -= printableHeight;
+    while(heightLeft > 0){
+      pdf.addPage();
+      position = margin - (imgHeight - heightLeft);
+      pdf.addImage(imgData,"PNG",margin,position,usableWidth,imgHeight);
+      heightLeft -= printableHeight;
+    }
+    pdf.save(fileName);
+    statusEl.classList.add("show");
+  }
+
+  async function downloadMainPDF(){
+    const status = document.getElementById("statusMessage");
+    status.classList.add("show");
+    status.textContent = "Generando tu Avance 1 en PDF...";
+    const participant = document.getElementById("participant").value.trim() || "Docente";
+    const course = document.getElementById("course").value.trim() || "Curso virtual";
+    document.getElementById("reportName").textContent = participant;
+    document.getElementById("reportCourse").textContent = course;
+    document.getElementById("reportDate").textContent = new Date().toLocaleDateString("es-PE",{day:"2-digit",month:"long",year:"numeric"});
+
+    const barriers = [1,2,3].map(n => {
+      const evidence = document.getElementById(`barrier${n}evidence`).value.trim();
+      const impact = document.getElementById(`barrier${n}impact`).value.trim();
+      const action = document.getElementById(`barrier${n}action`).value.trim();
+      return `Barrera ${n}\n\nEvidencia del caso:\n${evidence || "Sin respuesta."}\n\nCómo afecta al estudiante adulto:\n${impact || "Sin respuesta."}\n\nAcción docente para disminuirla:\n${action || "Sin respuesta."}`;
+    }).join("\n\n");
+
+    const activation = `Tipo de pensamiento predominante: ${document.getElementById("thinkingLevel").value || "Sin respuesta."}\n\nEvidencia del caso:\n${document.getElementById("thinkingEvidence").value.trim() || "Sin respuesta."}\n\nOportunidad de pensamiento crítico desaprovechada:\n${document.getElementById("criticalOpportunity").value.trim() || "Sin respuesta."}`;
+    const questions = `1. Experiencia previa:\n${document.getElementById("question1").value.trim() || "Sin respuesta."}\n\n2. Contraste:\n${document.getElementById("question2").value.trim() || "Sin respuesta."}\n\n3. Posición y justificación:\n${document.getElementById("question3").value.trim() || "Sin respuesta."}`;
+    const engagement = `Estrategia 1\nEstudiantes: ${document.getElementById("strategy1students").value.trim() || "Sin respuesta."}\nDocente: ${document.getElementById("strategy1teacher").value.trim() || "Sin respuesta."}\nEvidencia de participación: ${document.getElementById("strategy1evidence").value.trim() || "Sin respuesta."}\n\nEstrategia 2\nEstudiantes: ${document.getElementById("strategy2students").value.trim() || "Sin respuesta."}\nDocente: ${document.getElementById("strategy2teacher").value.trim() || "Sin respuesta."}\nEvidencia de participación: ${document.getElementById("strategy2evidence").value.trim() || "Sin respuesta."}`;
+
+    const sections = [
+      ["01","Diagnóstico: tres barreras de participación",barriers],
+      ["02","Activación cognitiva",activation],
+      ["03","Conflicto cognitivo",document.getElementById("cognitiveConflict").value.trim()],
+      ["04","Preguntas poderosas",questions],
+      ["05","Engagement: estrategias de participación",engagement],
+      ["06","Reflexión final",document.getElementById("finalReflection").value.trim()]
+    ];
+    document.getElementById("mainReportSections").innerHTML = sections.map(s => sectionHTML(...s)).join("");
+
+    try{
+      const safeName = participant.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]/g,"_");
+      await renderPDF(document.getElementById("mainReport"), safeName + "_Avance1.pdf", status);
+      status.textContent = "Avance 1 descargado correctamente.";
+    }catch(error){
+      console.error(error);
+      document.getElementById("mainReport").style.display = "none";
+      status.textContent = "No fue posible generar el PDF. Verifica tu conexión y vuelve a intentarlo.";
+    }
+  }
+</script>
+</body>
+</html>
